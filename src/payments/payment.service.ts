@@ -85,7 +85,7 @@ export class PaymentService {
       const result = await retry(
         () =>
           this.paymentGateway.processPayment({
-            operationId: payment.id,
+            operationId: randomUUID(),
             customerId: payment.customerId,
             amount: payment.amount,
             currency: payment.currency,
