@@ -97,7 +97,7 @@ export class PaymentService {
         },
       );
 
-      status = result.outcome === "SUCCEEDED" ? "SUCCEEDED" : "FAILED";
+      status = result.outcome ? "SUCCEEDED" : "FAILED";
     } catch {
       // An exhausted or unclassified gateway error may have succeeded remotely.
       status = "PENDING";
