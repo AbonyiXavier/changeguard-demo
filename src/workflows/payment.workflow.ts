@@ -2,7 +2,11 @@ import type { InvoiceService } from "../invoices/invoice.service";
 import type { NotificationService } from "../notifications/notification.service";
 import { ServiceUnavailableError } from "../shared/errors";
 import type { PaymentService } from "../payments/payment.service";
-import type { NewPayment, PaymentSubmission } from "../payments/payment.types";
+import type {
+  NewPayment,
+  Payment,
+  PaymentSubmission,
+} from "../payments/payment.types";
 
 export class PaymentWorkflow {
   constructor(
@@ -24,13 +28,7 @@ export class PaymentWorkflow {
     }
 
     try {
-      const invoice = this.invoiceService.createOrGetForPayment(
-        submission.payment,
-      );
-      await this.notificationService.sendPaymentConfirmation(
-        submission.payment,
-        invoice,
-      );
+      await this.completeSuccessfulPayment(submission.payment);
     } catch {
       throw new ServiceUnavailableError(
         "PAYMENT_FOLLOW_UP_INCOMPLETE",
@@ -39,6 +37,11 @@ export class PaymentWorkflow {
     }
 
     return submission;
+  }
+
+  private async completeSuccessfulPayment(payment: Payment): Promise<void> {
+    const invoice = this.invoiceService.createOrGetForPayment(payment);
+    await this.notificationService.sendPaymentConfirmation(payment, invoice);
   }
 
   getPaymentById(id: string) {
