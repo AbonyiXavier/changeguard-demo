@@ -35,6 +35,10 @@ export class CustomerService {
   }
 
   getAll(): Customer[] {
-    return this.customerRepository.findAll();
+    return this.customerRepository
+      .findAll()
+      .sort((first, second) =>
+        first.name < second.name ? -1 : first.name > second.name ? 1 : 0,
+      );
   }
 }
