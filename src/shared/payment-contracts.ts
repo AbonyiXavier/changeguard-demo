@@ -7,4 +7,4 @@ export const SUPPORTED_CURRENCIES: readonly CurrencyCode[] = [
   "SEK",
 ];
 
-export type PaymentStatus = "PENDING" | "SUCCEEDED" | "FAILED";
+export type PaymentStatus = "PENDING" | "COMPLETED" | "FAILED";
