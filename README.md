@@ -111,7 +111,7 @@ Amounts are positive safe integers in minor units; `12500` SEK represents 125.00
 curl 'http://localhost:3000/api/invoices?paymentId=PAYMENT_UUID'
 ```
 
-The invoice response includes the invoice ID and payment-derived amount, currency and customer ID.
+The invoice response includes the invoice ID and payment-derived amount, currency and customer ID. A valid payment ID with no invoice returns HTTP 200 and an empty array.
 
 ## Payment workflow and idempotency
 
