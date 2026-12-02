@@ -13,6 +13,7 @@ export interface Payment {
   idempotencyKey: string;
   createdAt: string;
   updatedAt: string;
+  description?: string;
 }
 
 export interface NewPayment {
