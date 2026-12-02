@@ -2,7 +2,7 @@ import type { InvoiceService } from "../invoices/invoice.service";
 import type { NotificationService } from "../notifications/notification.service";
 import { ServiceUnavailableError } from "../shared/errors";
 import type { PaymentService } from "../payments/payment.service";
-import type { NewPayment, PaymentSubmission } from "../payments/payment.types";
+import type { NewPayment, Payment } from "../payments/payment.types";
 
 export class PaymentWorkflow {
   constructor(
@@ -17,10 +17,10 @@ export class PaymentWorkflow {
     >,
   ) {}
 
-  async processPayment(input: NewPayment): Promise<PaymentSubmission> {
+  async processPayment(input: NewPayment): Promise<Payment> {
     const submission = await this.paymentService.create(input);
     if (submission.payment.status !== "SUCCEEDED") {
-      return submission;
+      return submission.payment;
     }
 
     try {
@@ -38,7 +38,7 @@ export class PaymentWorkflow {
       );
     }
 
-    return submission;
+    return submission.payment;
   }
 
   getPaymentById(id: string) {
